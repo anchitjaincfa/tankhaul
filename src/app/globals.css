@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/*
+  TankHaul Pro design tokens.
+  Palette: deep water (navy/teal) for chrome, warm amber for attention,
+  clinical greens/reds for pass-fail states. Operational density over marketing gloss.
+*/
+
+@theme {
+  --color-abyss-50: #f0f6fa;
+  --color-abyss-100: #d9e8f2;
+  --color-abyss-200: #b3d1e5;
+  --color-abyss-300: #7fb0d1;
+  --color-abyss-400: #4a88b5;
+  --color-abyss-500: #2c6a99;
+  --color-abyss-600: #1f527c;
+  --color-abyss-700: #1a4164;
+  --color-abyss-800: #163650;
+  --color-abyss-900: #0f2537;
+  --color-abyss-950: #081724;
+
+  --color-reef-50: #eefcf7;
+  --color-reef-100: #d3f7ea;
+  --color-reef-200: #a9eed7;
+  --color-reef-300: #71dfc0;
+  --color-reef-400: #38c8a3;
+  --color-reef-500: #17ad8a;
+  --color-reef-600: #0d8b70;
+  --color-reef-700: #0e6f5b;
+  --color-reef-800: #10584a;
+  --color-reef-900: #0f493e;
+
+  --color-coral-50: #fff4ed;
+  --color-coral-100: #ffe6d4;
+  --color-coral-200: #ffc8a8;
+  --color-coral-300: #ffa270;
+  --color-coral-400: #fd7036;
+  --color-coral-500: #fb4e0f;
+  --color-coral-600: #ec3406;
+  --color-coral-700: #c32307;
+  --color-coral-800: #9b1e0e;
+  --color-coral-900: #7d1c0f;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Semantic surface tokens — light is the default, dark overrides below. */
+:root {
+  --background: #f7f9fb;
+  --surface: #ffffff;
+  --surface-muted: #eef2f6;
+  --border: #dbe3ea;
+  --foreground: #0f2537;
+  --foreground-muted: #566b7d;
+  --ring: #2c6a99;
+}
+
+.dark {
+  --background: #081724;
+  --surface: #0f2537;
+  --surface-muted: #163650;
+  --border: #1f3d54;
+  --foreground: #e8f1f7;
+  --foreground-muted: #8fa9bd;
+  --ring: #4a88b5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Move-day UI is used outdoors on phones; never let iOS zoom on focus. */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
