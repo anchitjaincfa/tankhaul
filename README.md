@@ -1,45 +1,48 @@
 # TankHaul Pro
 
-**Move operations for aquarium professionals.**
+An honest, browser-local demonstration of a specialist aquarium-move workflow.
 
-Scope the system, decide whether it can be moved, plan the water, crew, containers and timeline,
-run move day from a phone, and hand the customer a record that proves what happened.
+It starts with the IdeaBrowser brief from 2026-08-13: a city-specific acquisition site for a fish-tank moving service. The demo then follows that request into the operator workflow a real aquarium professional would need: a deterministic assessment, explainable result, crew/loadout/water plan, and a phone-first move-day protocol.
 
-Built from the IdeaBrowser "Idea of the Day" for 2026-08-13 — *"A moving company for fish tanks."*
-12M US households keep aquariums and ~1.2M of them move each year, but national van-rental companies
-contractually prohibit live animals and general movers decline the job. Supply is a fragmented long
-tail of local fish stores and maintenance techs, none of whom have software.
+## What works now
 
-TankHaul Pro is **multi-tenant vertical SaaS sold to those shops** — not a consumer marketplace.
+- Los Angeles pilot landing page with clear service-boundary language
+- Four-step assessment intake for contact/timing, system, access, and destination readiness
+- A deterministic, versioned `assessMove(input)` rules engine
+  - `BOOKABLE`
+  - `TECH_REVIEW_REQUIRED`
+  - `NOT_MOVEABLE_AS_IS`
+- Explainable reason codes, remedies, planning range, crew, container/loadout, water plan, and timeline
+- Fictional seeded operations queue plus locally submitted demo assessments
+- Editable local lifecycle state, dispatcher notes, and move-day protocol controls
+- Demo reset; data is stored only in the current browser's `localStorage`
+- Unit tests for assessment rules and a production build gate
 
-## The idea in one screen
+## What it intentionally does not claim to do
 
-Everything in the product is a view over one pure, deterministic function:
+This is not a live moving company, marketplace, booking system, payment flow, CRM, or insurance product. It does not persist data to a server, send email/SMS, accept payments, upload photos, show real availability, or authenticate users. It must not be used to collect real customer data.
 
-```ts
-assess(JobInputs, TenantConfig) -> Assessment
+Those integrations need real operator ownership, legal review, credentials, retention policies, and durable tenant-isolated storage. Their seams are documented in [the plan](docs/PLAN.md).
+
+## Run locally
+
+```bash
+npm install
+npm run typecheck
+npm test
+npm run build
+npm run dev
 ```
 
-Change any input — "destination saltwater isn't ready", "the tank has a damaged seam", "the freight
-elevator is unavailable" — and bookability, move shape, crew plan, equipment loadout, water plan,
-biofilter continuity plan, timeline, estimate and assurance eligibility all recompute together,
-with a diff of what changed and why.
+## Product principles
 
-## Design rules
+1. **Safety and money stay deterministic.** AI may someday extract draft intake details, but it cannot decide safety, bookability, or price.
+2. **No automatic promise.** A completed assessment is not a booking. A review result has specific reasons and next actions.
+3. **No fake assurance.** The demo makes no insurance, underwriting, availability, or livestock-survival claims.
+4. **Demo data stays obvious.** All scenarios are fictional and all changes stay in the browser.
 
-1. **Money and animal-safety thresholds are deterministic code.** The model extracts, proposes and
-   explains; it never decides. Every dollar traces to a rule; every override is audited.
-2. **Refusing to quote is a feature.** Intake ends in `BOOKABLE`, `TECH_REVIEW_REQUIRED` or
-   `NOT_MOVEABLE_AS_IS` — with reasons and remedies, not always a price.
-3. **No fake insurance.** The product never says "insured", "underwritten" or "survival guaranteed".
-   Move Assurance is a protocol record plus a parametric service credit when an objective critical
-   control is breached.
+## Architecture
 
-## Stack
+The rules engine in `src/lib/assessment.ts` is pure TypeScript and is covered by Vitest. `src/lib/demo-data.ts` provides fictional scenarios. `src/app/page.tsx` is a single-client-page demo that persists only its demo queue to `localStorage`.
 
-Next.js 16 · TypeScript · Tailwind v4 · Drizzle + Postgres (Supabase, `tankhaul` schema) ·
-Zod · Anthropic SDK (vision scoping + protocol module selection only) · Vitest · Vercel.
-
-## Status
-
-Private prototype. Seeded demo data; Stripe in test mode.
+A production implementation should introduce authenticated tenant isolation, a durable repository, consent/audit records, actual dispatch ownership, approved rule configuration, and a reviewed integration strategy before handling live leads.
