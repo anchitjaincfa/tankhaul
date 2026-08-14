@@ -1,16 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  typescript: {
-    // Type errors are caught by `npm run typecheck` in CI; do not block deploys.
-    ignoreBuildErrors: false,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  experimental: {
-    typedRoutes: false,
-  },
+  // Next 16: `eslint` is no longer a valid config key and `next lint` was removed.
+  // `typedRoutes` graduated out of `experimental`.
+  typedRoutes: false,
 };
 
 export default nextConfig;
